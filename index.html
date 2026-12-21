@@ -219,7 +219,7 @@
 
 <header>
   <div class="head-in">
-    <p class="kicker">帝塚山学院 中2 ・ 2026年12月〜</p>
+    <p class="kicker">中2 ・ 2026年12月〜</p>
     <h1>時間割<span class="thin">1日の流れ</span></h1>
     <p class="lede">睡眠8時間と夕食の時間を固定して、そのあいだに勉強を組み込んだ毎日の計画。曜日ごとに「勉強①②③」の置き場所が変わります。</p>
     <div class="anchors">
@@ -263,11 +263,11 @@
   </section>
 
   <section aria-labelledby="weekTitle">
-    <div class="sec-title"><h2 id="weekTitle">1週間の勉強量</h2><span>自習＋補習班＋オンライン英語</span></div>
-    <p class="sec-note">自習は週20時間。補習班とオンライン英語を合わせると、学習は週26時間20分になります。</p>
+    <div class="sec-title"><h2 id="weekTitle">1週間の勉強量</h2><span>自習＋塾＋オンライン英語</span></div>
+    <p class="sec-note">自習は週20時間。塾とオンライン英語を合わせると、学習は週26時間20分になります。</p>
     <div class="stats">
       <div class="stat"><div class="s-label">自習（勉強①②③）</div><div class="s-value num">20<small> 時間 / 週</small></div><div class="s-sub">月・水 3時間15分／火・木・金 2時間／土・日 3時間45分</div></div>
-      <div class="stat"><div class="s-label">補習班</div><div class="s-value num">4<small> 時間15分 / 週</small></div><div class="s-sub">火・木・金 18:45–20:10（85分×3回）</div></div>
+      <div class="stat"><div class="s-label">塾</div><div class="s-value num">4<small> 時間15分 / 週</small></div><div class="s-sub">火・木・金 18:45–20:10（85分×3回）</div></div>
       <div class="stat"><div class="s-label">オンライン英語</div><div class="s-value num">2<small> 時間5分 / 週</small></div><div class="s-sub">月〜金 21:00–21:25（25分×5回）</div></div>
       <div class="stat"><div class="s-label">学習 合計</div><div class="s-value num">26<small> 時間20分 / 週</small></div><div class="s-sub">睡眠は毎日8時間を確保したうえで</div></div>
     </div>
@@ -278,7 +278,7 @@
     <div class="rules">
       <div class="rule"><div class="r-no">一</div><h3>最初の1週間は①と③だけ</h3><p><strong>勉強①と勉強③だけでよい。</strong>2週目から勉強②を追加する。いきなり全部やろうとすると続かない。</p></div>
       <div class="rule"><div class="r-no">二</div><h3>睡眠8時間を削らない</h3><p><strong>23:00就寝・7:00起床。</strong>夜更かしして勉強時間を増やさないこと。</p></div>
-      <div class="rule"><div class="r-no">三</div><h3>夕食は18:00に固定</h3><p>その代わり火・木・金の補習班前の勉強は75分、月・水の勉強①は30分に短縮される。</p></div>
+      <div class="rule"><div class="r-no">三</div><h3>夕食は18:00に固定</h3><p>その代わり火・木・金の塾前の勉強は75分、月・水の勉強①は30分に短縮される。</p></div>
       <div class="rule"><div class="r-no">四</div><h3>続かなければ調整する</h3><p>実行してみて続かない部分があれば、開始時刻や勉強②の有無を調整する。<strong>睡眠と夕食の固定だけは変えない。</strong></p></div>
     </div>
   </section>
@@ -286,7 +286,7 @@
 
 <footer>
   <div class="panel">
-    前提：睡眠8時間（23:00–7:00）／通学30分（7:40出発・8:10登校）／下校は月・水16:40、火・木・金15:45、土13:25／補習班は火・木・金18:45–20:10（移動5分）／オンライン英語は月〜金21:00–21:25。勉強①〜③の中身は改善計画の「毎日のルール」と「科目別対策」を参照。
+    前提：睡眠8時間（23:00–7:00）／通学30分（7:40出発・8:10登校）／下校は月・水16:40、火・木・金15:45、土13:25／塾は火・木・金18:45–20:10（移動5分）／オンライン英語は月〜金21:00–21:25。勉強①〜③の中身は改善計画の「毎日のルール」と「科目別対策」を参照。
   </div>
 </footer>
 
@@ -296,7 +296,7 @@
 
   var CATS = {
     study:  {label:"勉強",       color:"var(--study)",  bg:"var(--study-bg)",  hex:"#2f6fed"},
-    cram:   {label:"補習班",     color:"var(--cram)",   bg:"var(--cram-bg)",   hex:"#7c4dff"},
+    cram:   {label:"塾",        color:"var(--cram)",   bg:"var(--cram-bg)",   hex:"#7c4dff"},
     online: {label:"オンライン", color:"var(--online)", bg:"var(--online-bg)", hex:"#0e9f8a"},
     meal:   {label:"食事",       color:"var(--meal)",   bg:"var(--meal-bg)",   hex:"#e8871e"},
     school: {label:"学校",       color:"var(--school)", bg:"var(--school-bg)", hex:"#5b8dd9"},
@@ -351,7 +351,7 @@
       ], night)
     },
     {
-      id:"tuethufri", label:"火・木・金", sub:"補習班の日", title:"火・木・金曜日", dow:[2,4,5],
+      id:"tuethufri", label:"火・木・金", sub:"塾の日", title:"火・木・金曜日", dow:[2,4,5],
       events: morning.concat([
         ev("8:10","15:45","school","学校","第6限のあと終礼・掃除、下校"),
         ev("15:45","16:15","life","帰宅","通学30分"),
@@ -360,7 +360,7 @@
         ev("18:00","18:30","meal","夕食","毎日固定"),
         ev("18:30","18:40","free","休憩"),
         ev("18:40","18:45","life","移動","5分"),
-        ev("18:45","20:10","cram","補習班","線下",true),
+        ev("18:45","20:10","cram","塾","線下",true),
         ev("20:10","20:15","life","帰宅","移動5分"),
         ev("20:15","21:00","free","自由時間"),
         ev("21:00","21:25","online","オンライン英語","",true),
@@ -435,7 +435,7 @@
       .reduce(function(s,e){return s+e.e-e.s;},0);
     var online = selected.events.filter(function(e){return e.c==="online";})
       .reduce(function(s,e){return s+e.e-e.s;},0);
-    if(cram) extra += " ＋ 補習班 " + durText(cram);
+    if(cram) extra += " ＋ 塾 " + durText(cram);
     if(online) extra += " ＋ オンライン英語 " + durText(online);
     document.getElementById("dayTotal").innerHTML =
       "自習 <b class='num'>" + durText(studyMinutes(selected)) + "</b>" + extra;

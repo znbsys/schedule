@@ -1,6 +1,6 @@
 # schedule
 
-帝塚山学院 中2の時間割ページ。
+中2の時間割ページ。
 
 - 公開ページ：https://znbsys.github.io/schedule/
 - `index.html` だけで動く、単一ファイルの静的ページ。外部から読み込むのは Google Fonts のみ。
