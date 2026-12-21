@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>時間割</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f6; --surface:#ffffff; --surface2:#f4f6fb;
+    --ink:#17203a; --sub:#5b657f; --line:#dbe1ee;
+    --navy:#16265c; --navy2:#0e1a42;
+    --study:#2f6fed; --study-bg:#e3edff;
+    --cram:#7c4dff; --cram-bg:#ece5ff;
+    --online:#0e9f8a; --online-bg:#d9f4ee;
+    --meal:#e8871e; --meal-bg:#fdeed3;
+    --life:#8a94ad; --life-bg:#e8ecf4;
+    --free:#43a85c; --free-bg:#e0f3e4;
+    --sleep:#33406e; --sleep-bg:#e2e6f5;
+    --school:#5b8dd9; --school-bg:#e6eefb;
+    --accent:#e4572e;
+    --shadow:0 10px 30px rgba(22,38,92,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1122; --surface:#151c33; --surface2:#1a2340;
+      --ink:#edf1fb; --sub:#a3aec9; --line:#2a3557;
+      --navy:#1b2c66; --navy2:#101c44;
+      --study:#6ea8ff; --study-bg:#1d2f57;
+      --cram:#b39dff; --cram-bg:#2c2352;
+      --online:#3fd3ba; --online-bg:#123c36;
+      --meal:#ffb35c; --meal-bg:#453012;
+      --life:#a3aec9; --life-bg:#232d4c;
+      --free:#6fd68a; --free-bg:#173a22;
+      --sleep:#a9b8e8; --sleep-bg:#232d52;
+      --school:#8db4ec; --school-bg:#1d2c4e;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    font-feature-settings:"palt"; line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .num{font-variant-numeric:tabular-nums; letter-spacing:.01em}
+
+  /* ---------- header ---------- */
+  header{
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, transparent 1px 56px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 56px),
+      linear-gradient(150deg,var(--navy),var(--navy2));
+    color:#fff; padding:34px 20px 30px;
+  }
+  .head-in{max-width:1080px;margin:0 auto}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.22em;color:#a9bdf5;margin:0 0 6px}
+  h1{
+    font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif;
+    font-size:clamp(40px,8vw,64px); line-height:1.1; margin:0; font-weight:900; letter-spacing:.06em;
+  }
+  h1 .thin{color:#a9bdf5;font-size:.42em;letter-spacing:.14em;margin-left:.5em;vertical-align:.35em}
+  .lede{margin:12px 0 0;color:#d5def8;font-size:15px;max-width:640px}
+  .anchors{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .anchor{
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);
+    border-radius:14px;padding:10px 16px;min-width:150px;flex:1 1 150px;max-width:250px;
+  }
+  .anchor .a-label{font-size:12px;font-weight:700;letter-spacing:.14em;color:#a9bdf5}
+  .anchor .a-value{font-size:21px;font-weight:900;line-height:1.35}
+  .anchor .a-sub{font-size:12.5px;color:#c3cffb}
+
+  main{max-width:1080px;margin:0 auto;padding:22px 16px 56px}
+
+  /* ---------- now card ---------- */
+  .now{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:16px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+  }
+  .now-clock{font-size:34px;font-weight:900;line-height:1}
+  .now-day{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.1em}
+  .now-body{flex:1 1 260px;min-width:220px}
+  .now-what{font-size:19px;font-weight:900;line-height:1.4}
+  .now-what .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:1px}
+  .now-next{color:var(--sub);font-size:14px}
+  .now-bar{flex:1 1 100%;height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+  .now-bar i{display:block;height:100%;border-radius:99px;background:var(--study);transition:width .6s ease}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:8px;margin:26px 0 6px;flex-wrap:wrap}
+  .tab{
+    appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    font:inherit;font-weight:700;font-size:15px;border-radius:99px;padding:9px 18px;cursor:pointer;
+    min-height:44px;display:inline-flex;align-items:center;gap:8px;
+  }
+  .tab small{font-weight:500;color:var(--sub);font-size:12.5px}
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tab[aria-selected="true"] small{color:#b9c8f7}
+  .tab .today-badge{background:var(--accent);color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:1px 8px;letter-spacing:.06em}
+  .tab:focus-visible{outline:3px solid var(--study);outline-offset:2px}
+
+  .day-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:14px 2px 4px}
+  .day-head h2{font-family:"Zen Old Mincho",serif;font-size:28px;margin:0;letter-spacing:.04em}
+  .day-total{color:var(--sub);font-size:14px;font-weight:700}
+  .day-total b{color:var(--study);font-size:17px}
+
+  /* ---------- timeline ---------- */
+  .timeline{margin-top:14px;position:relative}
+  .row{
+    display:grid;grid-template-columns:118px 22px 1fr;gap:0 10px;position:relative;
+  }
+  .row .when{text-align:right;padding:14px 0;font-weight:900;font-size:15px;line-height:1.45}
+  .row .when .end{display:block;font-weight:500;color:var(--sub);font-size:12.5px}
+  .rail{position:relative}
+  .rail::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:var(--line)}
+  .row:first-child .rail::before{top:22px}
+  .row:last-child .rail::before{bottom:calc(100% - 22px)}
+  .rail .pt{
+    position:absolute;left:50%;top:20px;transform:translate(-50%,-50%);
+    width:13px;height:13px;border-radius:50%;background:var(--surface);
+    border:3.5px solid var(--c,var(--life));z-index:1;
+  }
+  .card{
+    margin:7px 0;background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;padding:13px 18px 13px 16px;display:flex;gap:14px;align-items:flex-start;
+    box-shadow:0 2px 10px rgba(22,38,92,.05);
+  }
+  .card .tag{
+    flex:0 0 auto;margin-top:2px;font-size:12px;font-weight:900;letter-spacing:.08em;
+    color:var(--c);background:var(--cbg);border-radius:8px;padding:3px 10px;white-space:nowrap;
+  }
+  .card .what{font-weight:900;font-size:16.5px;line-height:1.45}
+  .card .desc{color:var(--sub);font-size:13.5px;margin-top:1px}
+  .card .dur{margin-left:auto;flex:0 0 auto;color:var(--sub);font-size:13px;font-weight:700;white-space:nowrap;padding-top:3px}
+  .row.major .card{border-color:var(--c);border-width:1.5px}
+  .row.is-now .card{outline:2.5px solid var(--accent);outline-offset:1px}
+  .row.is-now .pt{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
+  .now-badge{
+    display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:900;
+    border-radius:99px;padding:1px 9px;margin-left:9px;vertical-align:2px;letter-spacing:.08em;
+  }
+  .row.dim .card{opacity:.62}
+
+  /* ---------- sections ---------- */
+  section{margin-top:44px}
+  .sec-title{display:flex;align-items:baseline;gap:12px;margin:0 0 4px}
+  .sec-title h2{font-family:"Zen Old Mincho",serif;font-size:25px;margin:0;letter-spacing:.04em}
+  .sec-title span{color:var(--sub);font-size:13.5px;font-weight:700}
+  .sec-note{color:var(--sub);font-size:14px;margin:0 0 16px}
+
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px}
+
+  /* evening bars */
+  .bar-row{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;padding:9px 0}
+  .bar-row + .bar-row{border-top:1px dashed var(--line)}
+  .bar-label{font-weight:900;font-size:14.5px}
+  .bar-label small{display:block;color:var(--sub);font-weight:500;font-size:12px}
+  .bar{display:flex;height:34px;border-radius:9px;overflow:hidden;background:var(--surface2)}
+  .bar i{display:block;height:100%;position:relative;min-width:0}
+  .bar i span{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;padding:0 2px;
+  }
+  .bar-axis{display:grid;grid-template-columns:118px 1fr;gap:12px;margin-top:6px}
+  .bar-axis .ticks{position:relative;height:18px;color:var(--sub);font-size:11.5px;font-weight:700}
+  .bar-axis .ticks b{position:absolute;transform:translateX(-50%);font-weight:700}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13px;font-weight:700;color:var(--sub)}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 2px 10px rgba(22,38,92,.05)}
+  .stat .s-label{font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--sub)}
+  .stat .s-value{font-size:27px;font-weight:900;line-height:1.3}
+  .stat .s-value small{font-size:14px;color:var(--sub);font-weight:700}
+  .stat .s-sub{font-size:12.5px;color:var(--sub)}
+
+  /* rules */
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .rule{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(22,38,92,.05)}
+  .rule .r-no{font-family:"Zen Old Mincho",serif;font-size:22px;font-weight:900;color:var(--study);line-height:1}
+  .rule h3{margin:8px 0 4px;font-size:16px}
+  .rule p{margin:0;color:var(--sub);font-size:13.5px}
+  .rule strong{color:var(--ink)}
+
+  footer{max-width:1080px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-size:13px}
+  footer .panel{box-shadow:none;background:transparent;border-style:dashed}
+
+  @media (max-width:640px){
+    header{padding:26px 16px 24px}
+    .anchor{min-width:calc(50% - 5px);max-width:none}
+    .row{grid-template-columns:74px 18px 1fr;gap:0 6px}
+    .row .when{font-size:13.5px;padding:13px 0}
+    .card{padding:11px 13px;flex-wrap:wrap;gap:6px 10px}
+    .card .dur{margin-left:0}
+    .bar-row,.bar-axis{grid-template-columns:76px 1fr;gap:8px}
+    .bar i span{font-size:10px}
+    .now-clock{font-size:28px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .now-bar i{transition:none}
+  }
+  @media print{
+    body{background:#fff}
+    header{background:#16265c !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .tabs,.now{display:none}
+    .card,.panel,.stat,.rule{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <p class="kicker">帝塚山学院 中2 ・ 2026年12月〜</p>
+    <h1>時間割<span class="thin">1日の流れ</span></h1>
+    <p class="lede">睡眠8時間と夕食の時間を固定して、そのあいだに勉強を組み込んだ毎日の計画。曜日ごとに「勉強①②③」の置き場所が変わります。</p>
+    <div class="anchors">
+      <div class="anchor"><div class="a-label">睡眠</div><div class="a-value num">23:00 – 7:00</div><div class="a-sub">8時間・毎日同じ</div></div>
+      <div class="anchor"><div class="a-label">登校</div><div class="a-value num">7:40 → 8:10</div><div class="a-sub">通学30分・本鈴8:45の35分前</div></div>
+      <div class="anchor"><div class="a-label">夕食</div><div class="a-value num">18:00 – 18:30</div><div class="a-sub">毎日固定</div></div>
+      <div class="anchor"><div class="a-label">夜の勉強③</div><div class="a-value num">21:30 – 22:15</div><div class="a-sub">振り返り＋翌日の小テスト確認</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="now" id="nowCard" aria-live="polite">
+    <div>
+      <div class="now-day" id="nowDay">—</div>
+      <div class="now-clock num" id="nowClock">--:--</div>
+    </div>
+    <div class="now-body">
+      <div class="now-what" id="nowWhat">読み込み中…</div>
+      <div class="now-next" id="nowNext"></div>
+    </div>
+    <div class="now-bar" aria-hidden="true"><i id="nowBar"></i></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="曜日を選ぶ" id="tabs"></div>
+
+  <div class="day-head">
+    <h2 id="dayTitle">—</h2>
+    <div class="day-total" id="dayTotal"></div>
+  </div>
+  <div class="timeline" id="timeline"></div>
+
+  <section aria-labelledby="eveningTitle">
+    <div class="sec-title"><h2 id="eveningTitle">夕方から夜まで</h2><span>16:00 – 23:00</span></div>
+    <p class="sec-note">帰宅後の使い方を曜日ごとに並べたもの。夕食（18:00）と勉強③（21:30）は、どの曜日も同じ位置にあります。</p>
+    <div class="panel">
+      <div id="eveningBars"></div>
+      <div class="bar-axis"><div></div><div class="ticks" id="barTicks"></div></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="weekTitle">
+    <div class="sec-title"><h2 id="weekTitle">1週間の勉強量</h2><span>自習＋補習班＋オンライン英語</span></div>
+    <p class="sec-note">自習は週20時間。補習班とオンライン英語を合わせると、学習は週26時間20分になります。</p>
+    <div class="stats">
+      <div class="stat"><div class="s-label">自習（勉強①②③）</div><div class="s-value num">20<small> 時間 / 週</small></div><div class="s-sub">月・水 3時間15分／火・木・金 2時間／土・日 3時間45分</div></div>
+      <div class="stat"><div class="s-label">補習班</div><div class="s-value num">4<small> 時間15分 / 週</small></div><div class="s-sub">火・木・金 18:45–20:10（85分×3回）</div></div>
+      <div class="stat"><div class="s-label">オンライン英語</div><div class="s-value num">2<small> 時間5分 / 週</small></div><div class="s-sub">月〜金 21:00–21:25（25分×5回）</div></div>
+      <div class="stat"><div class="s-label">学習 合計</div><div class="s-value num">26<small> 時間20分 / 週</small></div><div class="s-sub">睡眠は毎日8時間を確保したうえで</div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rulesTitle">
+    <div class="sec-title"><h2 id="rulesTitle">守ること</h2><span>導入期間と注意点</span></div>
+    <div class="rules">
+      <div class="rule"><div class="r-no">一</div><h3>最初の1週間は①と③だけ</h3><p><strong>勉強①と勉強③だけでよい。</strong>2週目から勉強②を追加する。いきなり全部やろうとすると続かない。</p></div>
+      <div class="rule"><div class="r-no">二</div><h3>睡眠8時間を削らない</h3><p><strong>23:00就寝・7:00起床。</strong>夜更かしして勉強時間を増やさないこと。</p></div>
+      <div class="rule"><div class="r-no">三</div><h3>夕食は18:00に固定</h3><p>その代わり火・木・金の補習班前の勉強は75分、月・水の勉強①は30分に短縮される。</p></div>
+      <div class="rule"><div class="r-no">四</div><h3>続かなければ調整する</h3><p>実行してみて続かない部分があれば、開始時刻や勉強②の有無を調整する。<strong>睡眠と夕食の固定だけは変えない。</strong></p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="panel">
+    前提：睡眠8時間（23:00–7:00）／通学30分（7:40出発・8:10登校）／下校は月・水16:40、火・木・金15:45、土13:25／補習班は火・木・金18:45–20:10（移動5分）／オンライン英語は月〜金21:00–21:25。勉強①〜③の中身は改善計画の「毎日のルール」と「科目別対策」を参照。
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var CATS = {
+    study:  {label:"勉強",       color:"var(--study)",  bg:"var(--study-bg)",  hex:"#2f6fed"},
+    cram:   {label:"補習班",     color:"var(--cram)",   bg:"var(--cram-bg)",   hex:"#7c4dff"},
+    online: {label:"オンライン", color:"var(--online)", bg:"var(--online-bg)", hex:"#0e9f8a"},
+    meal:   {label:"食事",       color:"var(--meal)",   bg:"var(--meal-bg)",   hex:"#e8871e"},
+    school: {label:"学校",       color:"var(--school)", bg:"var(--school-bg)", hex:"#5b8dd9"},
+    life:   {label:"生活",       color:"var(--life)",   bg:"var(--life-bg)",   hex:"#8a94ad"},
+    free:   {label:"自由・休憩", color:"var(--free)",   bg:"var(--free-bg)",   hex:"#43a85c"},
+    sleep:  {label:"睡眠",       color:"var(--sleep)",  bg:"var(--sleep-bg)",  hex:"#33406e"}
+  };
+
+  function t(s){ var p=s.split(":"); return (+p[0])*60 + (+p[1]); }
+  function fmt(min){
+    var h=Math.floor(min/60), m=min%60;
+    return h + ":" + (m<10?"0":"") + m;
+  }
+  function durText(min){
+    if(min<60) return min + "分";
+    var h=Math.floor(min/60), m=min%60;
+    return m ? h + "時間" + m + "分" : h + "時間";
+  }
+  // [start, end, cat, title, desc, major]
+  function ev(s,e,c,title,desc,major){ return {s:t(s),e:t(e),c:c,title:title,desc:desc||"",major:!!major}; }
+
+  var morning = [
+    ev("7:00","7:40","life","起床・洗顔・歯磨き・朝食"),
+    ev("7:40","8:10","life","家を出る","通学30分")
+  ];
+  var night = [
+    ev("21:30","22:15","study","勉強③","1日の振り返り＋翌日の小テスト範囲の最終確認",true),
+    ev("22:15","22:50","life","入浴・歯磨き・就寝準備"),
+    ev("22:50","23:00","free","休憩"),
+    ev("23:00","23:00","sleep","就寝","23:00〜7:00・睡眠8時間")
+  ];
+  var nightWeekend = [
+    ev("21:30","22:15","study","勉強③","1日の振り返り＋翌週の予習の確認",true),
+    ev("22:15","22:50","life","入浴・歯磨き・就寝準備"),
+    ev("22:50","23:00","free","休憩"),
+    ev("23:00","23:00","sleep","就寝","23:00〜7:00・睡眠8時間")
+  ];
+
+  var DAYS = [
+    {
+      id:"monwed", label:"月・水", sub:"7限まで", title:"月・水曜日", dow:[1,3],
+      events: morning.concat([
+        ev("8:10","16:40","school","学校","第7限 15:05–15:50、終礼・掃除のあと下校"),
+        ev("16:40","17:10","life","帰宅","通学30分"),
+        ev("17:10","17:30","life","帰宅・着替え"),
+        ev("17:30","18:00","study","勉強①","その日の復習＋宿題の確認",true),
+        ev("18:00","18:30","meal","夕食","毎日固定"),
+        ev("18:30","20:30","study","勉強②","苦手科目の書き覚え（英語単語・数学・理科の用語など）＋小テストの範囲＋提出物の確認",true),
+        ev("20:30","21:00","free","休憩"),
+        ev("21:00","21:25","online","オンライン英語","",true),
+        ev("21:25","21:30","free","休憩")
+      ], night)
+    },
+    {
+      id:"tuethufri", label:"火・木・金", sub:"補習班の日", title:"火・木・金曜日", dow:[2,4,5],
+      events: morning.concat([
+        ev("8:10","15:45","school","学校","第6限のあと終礼・掃除、下校"),
+        ev("15:45","16:15","life","帰宅","通学30分"),
+        ev("16:15","16:45","life","帰宅・着替え"),
+        ev("16:45","18:00","study","勉強","その日の復習＋宿題＋小テストの範囲",true),
+        ev("18:00","18:30","meal","夕食","毎日固定"),
+        ev("18:30","18:40","free","休憩"),
+        ev("18:40","18:45","life","移動","5分"),
+        ev("18:45","20:10","cram","補習班","線下",true),
+        ev("20:10","20:15","life","帰宅","移動5分"),
+        ev("20:15","21:00","free","自由時間"),
+        ev("21:00","21:25","online","オンライン英語","",true),
+        ev("21:25","21:30","free","休憩")
+      ], night)
+    },
+    {
+      id:"sat", label:"土", sub:"午前授業", title:"土曜日", dow:[6],
+      events: morning.concat([
+        ev("8:10","13:25","school","学校","昼休み前に下校"),
+        ev("13:25","13:55","life","帰宅","通学30分"),
+        ev("13:55","14:30","meal","帰宅・昼食"),
+        ev("14:30","16:00","study","勉強①","1週間の復習＋宿題",true),
+        ev("16:00","16:30","free","休憩"),
+        ev("16:30","18:00","study","勉強②","苦手科目の書き覚え＋提出物の確認",true),
+        ev("18:00","18:30","meal","夕食","毎日固定"),
+        ev("18:30","21:30","free","自由時間")
+      ], nightWeekend)
+    },
+    {
+      id:"sun", label:"日", sub:"休日", title:"日曜日", dow:[0],
+      events: [
+        ev("7:00","7:40","life","起床・洗顔・歯磨き・朝食","リズムを保つため平日と同じ"),
+        ev("7:40","10:00","free","自由時間"),
+        ev("10:00","11:30","study","勉強①","1週間の復習＋苦手科目",true),
+        ev("11:30","15:00","free","昼食・自由時間"),
+        ev("15:00","16:30","study","勉強②","翌週の予習＋提出物の確認",true),
+        ev("16:30","18:00","free","自由時間"),
+        ev("18:00","18:30","meal","夕食","毎日固定"),
+        ev("18:30","21:30","free","自由時間")
+      ].concat(nightWeekend)
+    }
+  ];
+
+  var DOW_NAME = ["日","月","火","水","木","金","土"];
+  var now = new Date();
+  var todayDow = now.getDay();
+  var todayDay = DAYS.filter(function(d){ return d.dow.indexOf(todayDow) >= 0; })[0] || DAYS[0];
+  var selected = todayDay;
+
+  function studyMinutes(day){
+    return day.events.reduce(function(sum,e){ return sum + (e.c==="study" ? e.e-e.s : 0); },0);
+  }
+
+  /* tabs */
+  var tabsEl = document.getElementById("tabs");
+  DAYS.forEach(function(day){
+    var b = document.createElement("button");
+    b.className = "tab"; b.type = "button"; b.setAttribute("role","tab");
+    b.innerHTML = day.label + "<small>" + day.sub + "</small>" +
+      (day === todayDay ? '<span class="today-badge">今日</span>' : "");
+    b.addEventListener("click", function(){ selected = day; render(); });
+    b.dataset.id = day.id;
+    tabsEl.appendChild(b);
+  });
+
+  function currentEvent(day, minutes){
+    for(var i=0;i<day.events.length;i++){
+      var e = day.events[i];
+      if(minutes >= e.s && minutes < e.e) return {ev:e, idx:i};
+    }
+    return null;
+  }
+
+  function render(){
+    Array.prototype.forEach.call(tabsEl.children, function(b){
+      b.setAttribute("aria-selected", b.dataset.id === selected.id ? "true" : "false");
+    });
+    document.getElementById("dayTitle").textContent = selected.title;
+    var extra = "";
+    var cram = selected.events.filter(function(e){return e.c==="cram";})
+      .reduce(function(s,e){return s+e.e-e.s;},0);
+    var online = selected.events.filter(function(e){return e.c==="online";})
+      .reduce(function(s,e){return s+e.e-e.s;},0);
+    if(cram) extra += " ＋ 補習班 " + durText(cram);
+    if(online) extra += " ＋ オンライン英語 " + durText(online);
+    document.getElementById("dayTotal").innerHTML =
+      "自習 <b class='num'>" + durText(studyMinutes(selected)) + "</b>" + extra;
+
+    var n = new Date();
+    var minutes = n.getHours()*60 + n.getMinutes();
+    var isToday = selected === todayDay;
+    var cur = isToday ? currentEvent(selected, minutes) : null;
+
+    var tl = document.getElementById("timeline");
+    tl.innerHTML = "";
+    selected.events.forEach(function(e, i){
+      var cat = CATS[e.c];
+      var row = document.createElement("div");
+      row.className = "row" + (e.major ? " major" : "") +
+        (cur && cur.idx === i ? " is-now" : "") +
+        (cur && i < cur.idx ? " dim" : "");
+      row.style.setProperty("--c", cat.color);
+      row.style.setProperty("--cbg", cat.bg);
+      var endLabel = e.title === "就寝" ? "〜 7:00" : "〜 " + fmt(e.e);
+      row.innerHTML =
+        '<div class="when num">' + fmt(e.s) + '<span class="end">' + endLabel + "</span></div>" +
+        '<div class="rail"><span class="pt"></span></div>' +
+        '<div class="card">' +
+          '<span class="tag">' + cat.label + "</span>" +
+          '<div><div class="what">' + e.title +
+            (cur && cur.idx === i ? '<span class="now-badge">いま</span>' : "") +
+          "</div>" +
+          (e.desc ? '<div class="desc">' + e.desc + "</div>" : "") +
+          "</div>" +
+          '<div class="dur num">' + (e.title === "就寝" ? "8時間" : durText(e.e - e.s)) + "</div>" +
+        "</div>";
+      tl.appendChild(row);
+    });
+  }
+
+  /* now card */
+  function renderNow(){
+    var n = new Date();
+    var minutes = n.getHours()*60 + n.getMinutes();
+    document.getElementById("nowDay").textContent =
+      (n.getMonth()+1) + "月" + n.getDate() + "日（" + DOW_NAME[n.getDay()] + "）・" + todayDay.title;
+    document.getElementById("nowClock").textContent =
+      n.getHours() + ":" + (n.getMinutes()<10?"0":"") + n.getMinutes();
+
+    var what = document.getElementById("nowWhat");
+    var next = document.getElementById("nowNext");
+    var bar = document.getElementById("nowBar");
+    var cur = currentEvent(todayDay, minutes);
+
+    if(cur){
+      var e = cur.ev, cat = CATS[e.c];
+      what.innerHTML = '<span class="dot" style="background:' + cat.hex + '"></span>' +
+        "いまは「" + e.title + "」の時間";
+      var remain = e.e - minutes;
+      var nxt = todayDay.events[cur.idx + 1];
+      next.textContent = fmt(e.s) + "–" + fmt(e.e) + "（あと" + durText(remain) + "）" +
+        (nxt ? "　次は " + fmt(nxt.s) + " から「" + nxt.title + "」" : "");
+      bar.style.width = Math.round((minutes - e.s) / (e.e - e.s) * 100) + "%";
+      bar.style.background = cat.hex;
+    } else if(minutes < todayDay.events[0].s){
+      what.textContent = "まだ起床前です";
+      next.textContent = "7:00 起床・23:00 就寝で睡眠8時間";
+      bar.style.width = "0%";
+    } else if(minutes >= t("23:00")){
+      what.innerHTML = '<span class="dot" style="background:' + CATS.sleep.hex + '"></span>いまは「就寝」の時間';
+      next.textContent = "23:00–7:00・睡眠8時間";
+      bar.style.width = "100%";
+      bar.style.background = CATS.sleep.hex;
+    } else {
+      what.textContent = "今日の予定は終わりです";
+      next.textContent = "23:00 就寝・明日 7:00 起床";
+      bar.style.width = "100%";
+    }
+  }
+
+  /* evening bars 16:00–23:00 */
+  (function(){
+    var START = t("16:00"), END = t("23:00"), SPAN = END - START;
+    var wrap = document.getElementById("eveningBars");
+    DAYS.forEach(function(day){
+      var row = document.createElement("div");
+      row.className = "bar-row";
+      var segs = "";
+      day.events.forEach(function(e){
+        var s = Math.max(e.s, START), en = Math.min(e.e, END);
+        if(en <= s) return;
+        var w = (en - s) / SPAN * 100;
+        var showLabel = (en - s) >= 55;
+        segs += '<i style="width:' + w + '%;background:' + CATS[e.c].hex + '" title="' +
+          fmt(e.s) + "–" + fmt(e.e) + " " + e.title + '">' +
+          (showLabel ? "<span>" + e.title + "</span>" : "") + "</i>";
+      });
+      row.innerHTML = '<div class="bar-label">' + day.label +
+        "<small>自習 " + durText(studyMinutes(day)) + "</small></div>" +
+        '<div class="bar">' + segs + "</div>";
+      wrap.appendChild(row);
+    });
+    var ticks = document.getElementById("barTicks");
+    for(var h=16; h<=23; h++){
+      var b = document.createElement("b");
+      b.className = "num";
+      b.style.left = ((h*60 - START) / SPAN * 100) + "%";
+      b.textContent = h + ":00";
+      if(h === 16) b.style.transform = "translateX(0)";
+      if(h === 23) b.style.transform = "translateX(-100%)";
+      ticks.appendChild(b);
+    }
+    var legend = document.getElementById("legend");
+    ["study","cram","online","meal","school","free","life"].forEach(function(k){
+      var s = document.createElement("span");
+      s.innerHTML = '<i style="background:' + CATS[k].hex + '"></i>' + CATS[k].label;
+      legend.appendChild(s);
+    });
+  })();
+
+  render();
+  renderNow();
+  setInterval(function(){ renderNow(); if(selected === todayDay) render(); }, 60000);
+})();
+</script>
+</body>
+</html>
